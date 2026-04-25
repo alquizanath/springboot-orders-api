@@ -4,6 +4,7 @@ import com.example.ordersapi.common.dto.ApiErrorResponse;
 import com.example.ordersapi.common.dto.FieldErrorResponse;
 import com.example.ordersapi.common.dto.ValidationErrorResponse;
 import com.example.ordersapi.orders.exception.OrderNotFoundException;
+import com.example.ordersapi.customers.exception.CustomerNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -18,9 +19,12 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(OrderNotFoundException.class)
-    public ResponseEntity<ApiErrorResponse> handleOrderNotFound(
-            OrderNotFoundException exception,
+    @ExceptionHandler({
+            OrderNotFoundException.class,
+            CustomerNotFoundException.class
+    })
+    public ResponseEntity<ApiErrorResponse> handleResourceNotFound(
+            RuntimeException exception,
             HttpServletRequest request) {
         ApiErrorResponse response = new ApiErrorResponse(
                 HttpStatus.NOT_FOUND.value(),

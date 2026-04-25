@@ -6,7 +6,9 @@ import java.time.LocalDateTime;
 
 public record OrderResponse(
         Long id,
+        Long customerId,
         String customerName,
+        String customerEmail,
         String itemName,
         Integer quantity,
         BigDecimal totalAmount,
@@ -14,7 +16,9 @@ public record OrderResponse(
     public static OrderResponse fromEntity(Order order) {
         return new OrderResponse(
                 order.getId(),
-                order.getCustomerName(),
+                order.getCustomer().getId(),
+                order.getCustomer().getFullName(),
+                order.getCustomer().getEmail(),
                 order.getItemName(),
                 order.getQuantity(),
                 order.getTotalAmount(),

@@ -8,8 +8,8 @@ import java.math.BigDecimal;
 
 public class CreateOrderRequest {
 
-    @NotBlank(message = "Customer name is required")
-    private String customerName;
+    @NotNull(message = "Customer ID is required")
+    private Long customerId;
 
     @NotBlank(message = "Item name is required")
     private String itemName;
@@ -22,8 +22,8 @@ public class CreateOrderRequest {
     @DecimalMin(value = "1.00", message = "Total amount must be at least 1.00")
     private BigDecimal totalAmount;
 
-    public String getCustomerName() {
-        return customerName;
+    public Long getCustomerId() {
+        return customerId;
     }
 
     public String getItemName() {

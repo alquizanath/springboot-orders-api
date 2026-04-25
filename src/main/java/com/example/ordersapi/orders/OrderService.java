@@ -1,5 +1,7 @@
 package com.example.ordersapi.orders;
 
+import com.example.ordersapi.customers.Customer;
+import com.example.ordersapi.customers.CustomerService;
 import com.example.ordersapi.orders.dto.CreateOrderRequest;
 import com.example.ordersapi.orders.dto.OrderResponse;
 import com.example.ordersapi.orders.dto.UpdateOrderRequest;
@@ -11,9 +13,13 @@ import org.springframework.stereotype.Service;
 public class OrderService {
 
     private final OrderRepository orderRepository;
+    private final CustomerService customerService;
 
-    public OrderService(OrderRepository orderRepository) {
+    public OrderService(
+            OrderRepository orderRepository,
+            CustomerService customerService) {
         this.orderRepository = orderRepository;
+        this.customerService = customerService;
     }
 
     public List<OrderResponse> getAllOrders() {
@@ -30,8 +36,10 @@ public class OrderService {
     }
 
     public OrderResponse createOrder(CreateOrderRequest request) {
+        Customer customer = customerService.findCustomerOrThrow(request.getCustomerId());
+
         Order order = new Order(
-                request.getCustomerName(),
+                customer,
                 request.getItemName(),
                 request.getQuantity(),
                 request.getTotalAmount());
@@ -43,9 +51,10 @@ public class OrderService {
 
     public OrderResponse updateOrder(Long orderId, UpdateOrderRequest request) {
         Order order = findOrderOrThrow(orderId);
+        Customer customer = customerService.findCustomerOrThrow(request.getCustomerId());
 
         order.updateDetails(
-                request.getCustomerName(),
+                customer,
                 request.getItemName(),
                 request.getQuantity(),
                 request.getTotalAmount());

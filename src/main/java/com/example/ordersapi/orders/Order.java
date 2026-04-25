@@ -1,9 +1,13 @@
 package com.example.ordersapi.orders;
 
+import com.example.ordersapi.customers.Customer;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -16,8 +20,6 @@ public class Order {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String customerName;
-
     private String itemName;
 
     private Integer quantity;
@@ -26,16 +28,20 @@ public class Order {
 
     private LocalDateTime createdAt;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "customer_id", nullable = false)
+    private Customer customer;
+
     protected Order() {
         // Required by JPA
     }
 
     public Order(
-            String customerName,
+            Customer customer,
             String itemName,
             Integer quantity,
             BigDecimal totalAmount) {
-        this.customerName = customerName;
+        this.customer = customer;
         this.itemName = itemName;
         this.quantity = quantity;
         this.totalAmount = totalAmount;
@@ -44,10 +50,6 @@ public class Order {
 
     public Long getId() {
         return id;
-    }
-
-    public String getCustomerName() {
-        return customerName;
     }
 
     public String getItemName() {
@@ -66,12 +68,16 @@ public class Order {
         return createdAt;
     }
 
+    public Customer getCustomer() {
+        return customer;
+    }
+
     public void updateDetails(
-            String customerName,
+            Customer customer,
             String itemName,
             Integer quantity,
             BigDecimal totalAmount) {
-        this.customerName = customerName;
+        this.customer = customer;
         this.itemName = itemName;
         this.quantity = quantity;
         this.totalAmount = totalAmount;

@@ -1,0 +1,29 @@
+# Build output
+target/
+
+# Maven wrapper jar is usually committed, but ignore local mvn temp files
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar.sha256
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Env files
+.env
+.env.*
+application-local.properties
+application-local.yml
+
+# H2 database files if ever created as file-based DB
+*.db
+*.mv.db
+*.trace.db

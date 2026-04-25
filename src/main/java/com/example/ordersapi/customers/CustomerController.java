@@ -1,5 +1,6 @@
 package com.example.ordersapi.customers;
 
+import com.example.ordersapi.common.dto.PageResponse;
 import com.example.ordersapi.customers.dto.CreateCustomerRequest;
 import com.example.ordersapi.customers.dto.CustomerResponse;
 import jakarta.validation.Valid;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -22,8 +24,10 @@ public class CustomerController {
     }
 
     @GetMapping("/customers")
-    public ResponseEntity<List<CustomerResponse>> getAllCustomers() {
-        List<CustomerResponse> customers = customerService.getAllCustomers();
+    public ResponseEntity<PageResponse<CustomerResponse>> getAllCustomers(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+        PageResponse<CustomerResponse> customers = customerService.getAllCustomers(page, size);
 
         return ResponseEntity.ok(customers);
     }

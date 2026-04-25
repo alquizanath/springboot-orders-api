@@ -1,5 +1,6 @@
 package com.example.ordersapi.orders;
 
+import com.example.ordersapi.common.dto.PageResponse;
 import com.example.ordersapi.customers.Customer;
 import com.example.ordersapi.customers.CustomerService;
 import com.example.ordersapi.orders.dto.CreateOrderRequest;
@@ -7,7 +8,12 @@ import com.example.ordersapi.orders.dto.OrderResponse;
 import com.example.ordersapi.orders.dto.UpdateOrderRequest;
 import com.example.ordersapi.orders.exception.OrderNotFoundException;
 import java.util.List;
+
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 @Service
 public class OrderService {
@@ -22,11 +28,24 @@ public class OrderService {
         this.customerService = customerService;
     }
 
-    public List<OrderResponse> getAllOrders() {
-        return orderRepository.findAll()
+    public PageResponse<OrderResponse> getAllOrders(int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+
+        Page<Order> orderPage = orderRepository.findAll(pageable);
+
+        List<OrderResponse> orders = orderPage.getContent()
                 .stream()
                 .map(OrderResponse::fromEntity)
                 .toList();
+
+        return new PageResponse<>(
+                orders,
+                orderPage.getNumber(),
+                orderPage.getSize(),
+                orderPage.getTotalElements(),
+                orderPage.getTotalPages(),
+                orderPage.hasNext(),
+                orderPage.hasPrevious());
     }
 
     public OrderResponse getOrderById(Long orderId) {

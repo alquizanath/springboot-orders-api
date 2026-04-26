@@ -1,0 +1,31 @@
+Spring Boot Learning Plan
+
+Day 1: Spring Boot basics + Controller/Service/Repository
+Status: DONE
+
+Day 2: DTO validation + global error handling
+Status: PARTIAL / REVIEW NEXT
+
+Day 3: JPA relationships: OneToMany, ManyToOne
+Status: NEXT
+
+Day 4: PostgreSQL instead of H2
+Status: TODO
+
+Day 5: Authentication with Spring Security + JWT
+Status: TODO
+
+Day 6: Unit tests with JUnit + Mockito
+Status: TODO
+
+Day 7: Integration tests with MockMvc/Testcontainers
+Status: TODO
+
+Day 8: Dockerize Spring Boot app
+Status: TODO
+
+Day 9: Production config, profiles, env vars
+Status: TODO
+
+Day 10: Build a small production-style CRUD API
+Status: TODO

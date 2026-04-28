@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:16
+    image: postgres:16-alpine
     container_name: orders-api-postgres
     restart: unless-stopped
     environment:
@@ -11,6 +11,35 @@ services:
       - "5432:5432"
     volumes:
       - orders_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U orders_user -d orders_db" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: orders-api-app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SERVER_PORT: 8080
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/orders_db
+      SPRING_DATASOURCE_USERNAME: orders_user
+      SPRING_DATASOURCE_PASSWORD: orders_password
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_SHOW_SQL: "false"
+      SPRING_JPA_FORMAT_SQL: "false"
+      HIBERNATE_SQL_LOG_LEVEL: WARN
+      HIBERNATE_BIND_LOG_LEVEL: WARN
+      JWT_SECRET: local-docker-secret-key-change-this-to-a-long-random-secret-1234567890
+      JWT_EXPIRATION_MS: 3600000
+    ports:
+      - "8080:8080"
 
 volumes:
   orders_postgres_data:
